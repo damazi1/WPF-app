@@ -12,5 +12,6 @@ namespace WypożyczalniaFilmówWPF
         public WypożyczalniaContext() : base("name=WypozyczalniaDb") { }
 
         public DbSet<Film> Filmy { get; set; }
+        public DbSet<Klient> Klienci { get; set; }
     }
 }

@@ -12,6 +12,8 @@ namespace WypożyczalniaFilmówWPF
         public string Nazwa { get; set; }
         public string Autor { get; set; }
         public int Rok { get; set; }
+        public int? KlientId { get; set; }
+        public Klient Klient { get; set; }
         public Film() { }
         public Film (string nazwa, string autor, int rok)
         {

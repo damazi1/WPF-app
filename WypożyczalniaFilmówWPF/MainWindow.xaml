@@ -25,7 +25,7 @@
                     <TextBlock Text="Mateusz Mikłaszewicz"/>
                 </StatusBarItem>
             </StatusBar>
-            <ListView x:Name="Filmy"  DockPanel.Dock="Right" Width="500">
+            <ListView x:Name="Filmy" SelectionMode="Single" DockPanel.Dock="Right" Width="500">
                 <ListView.View>
                     <GridView>
                         <GridViewColumn Header="Nazwa" Width="200" DisplayMemberBinding="{Binding Nazwa}"/>
@@ -51,7 +51,24 @@
                 <TextBox x:Name="Autor" Grid.Column="1" HorizontalAlignment="Left" Margin="0,0,0,0" Grid.Row="1" TextWrapping="Wrap" Text="Autor" VerticalAlignment="Center" Width="120"/>
                 <Label Content="Rok" HorizontalAlignment="Center" Margin="0,22,0,0" Grid.Row="2" VerticalAlignment="Top"/>
                 <TextBox x:Name="Rok" Grid.Column="1" HorizontalAlignment="Left" Margin="0,0,0,0" Grid.Row="2" TextWrapping="Wrap" Text="Rok" VerticalAlignment="Center" Width="120"/>
-                <Button Grid.Column="1" Content="Dodaj" Click="BtnDodaj_Click" HorizontalAlignment="Center" Margin="0,86,0,0" Grid.Row="3" VerticalAlignment="Top"/>
+                <Label Content="Opcje" HorizontalAlignment="Center" Margin="0,22,0,0" Grid.Row="3" VerticalAlignment="Top"/>
+                <Grid Grid.Column="1" Grid.Row="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Grid.Row="0" Content="Dodaj" Click="BtnDodaj_Click" HorizontalAlignment="Center" Margin="0,0,0,0" VerticalAlignment="center"/>
+                    <Button Grid.Column="1" Grid.Row="0" Content="Usun" Click="BtnUsun_Click" HorizontalAlignment="Center" Margin="0,0,0,0" VerticalAlignment="center"/>
+                    <Button Grid.Column="0" Grid.Row="1" Content="Edytuj" Click="BtnEdytuj_Click" HorizontalAlignment="Center" Margin="0,0,0,0" VerticalAlignment="center"/>
+                    <Button Grid.Column="1" Grid.Row="1" Content="Sczegóły" Click="BtnSzcegóły_Click" HorizontalAlignment="Center" Margin="0,0,0,0" VerticalAlignment="center"/>
+                    <Button Grid.Column="0" Grid.Row="2" Content="Wypożycz" Click="BtnWypożycz_Click" HorizontalAlignment="Center" Margin="0,0,0,0" VerticalAlignment="center"/>
+                    <Button Grid.Column="1" Grid.Row="2" Content="Oddaj" Click="BtnOddaj_Click" HorizontalAlignment="Center" Margin="0,0,0,0" VerticalAlignment="center"/>
+                </Grid>
             </Grid>
         </DockPanel>
     </Grid>

@@ -61,5 +61,47 @@ namespace WypożyczalniaFilmówWPF
             Autor.Clear();
             Rok.Clear();
         }
+
+        private void BtnUsun_Click(object sender, RoutedEventArgs e)
+        {
+            if (!(Filmy.SelectedItem is Film zaznaczony))
+            {
+                MessageBox.Show("Zaznacz film na liście.");
+                return;
+            }
+            using (var db = new WypożyczalniaContext())
+            {
+                var film = db.Filmy.Find(zaznaczony.Id);
+                if (film != null)
+                {
+                    if (film.KlientId != null)
+                    {
+                        MessageBox.Show("Film jest wypożyczony, najpierw należy go zwrócić.");
+                        return;
+                    }
+                    db.Filmy.Remove(film);
+                    db.SaveChanges();
+                }
+            }
+            FilmyCol.Remove(zaznaczony);
+        }
+        private void BtnSzcegóły_Click(object sender, RoutedEventArgs e)
+        {
+            return;
+        }
+
+        private void BtnEdytuj_Click(object sender, RoutedEventArgs e)
+        {
+            return;
+        }
+        private void BtnWypożycz_Click(object sender, RoutedEventArgs e)
+        {
+            return;
+        }
+
+        private void BtnOddaj_Click(object sender, RoutedEventArgs e)
+        {
+            return;
+        }
     }
 }
