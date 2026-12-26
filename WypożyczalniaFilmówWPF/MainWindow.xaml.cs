@@ -25,11 +25,19 @@ namespace WypożyczalniaFilmówWPF
         public MainWindow()
         {
             InitializeComponent();
-            FilmyCol.Add(new Film { Nazwa = "Kill Bill", Autor = "Quentin Tarantino", Rok = 2003 });
-
             Filmy.ItemsSource = FilmyCol;
+            WczytajFilmy();
         }
 
+        private void WczytajFilmy()
+        {
+            FilmyCol.Clear();
+            using (var db = new WypożyczalniaContext())
+            {
+                foreach (var film in db.Filmy.ToList())
+                    FilmyCol.Add(film);
+            }
+        }
         private void MenuItem_Click(object sender, RoutedEventArgs e)
         {
             return;
@@ -43,6 +51,11 @@ namespace WypożyczalniaFilmówWPF
                 return;
             }
             Film nowyFilm = new Film(Tytuł.Text, Autor.Text, rok);
+            using (var db = new WypożyczalniaContext())
+            {
+                db.Filmy.Add(nowyFilm);
+                db.SaveChanges();
+            }
             FilmyCol.Add(nowyFilm);
             Tytuł.Clear();
             Autor.Clear();
