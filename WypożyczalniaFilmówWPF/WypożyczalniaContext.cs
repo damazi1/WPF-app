@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data.Entity;
+using SQLite.CodeFirst;
 
 namespace WypożyczalniaFilmówWPF
 {
@@ -13,5 +14,11 @@ namespace WypożyczalniaFilmówWPF
 
         public DbSet<Film> Filmy { get; set; }
         public DbSet<Klient> Klienci { get; set; }
+
+        // Tworzy plik bazy i tabele przy pierwszym użyciu, jeśli baza jeszcze nie istnieje
+        protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        {
+            Database.SetInitializer(new SqliteCreateDatabaseIfNotExists<WypożyczalniaContext>(modelBuilder));
+        }
     }
 }

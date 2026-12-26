@@ -1,25 +1,14 @@
 # WPF - APP
 
-Wypożyczalnia filmów: aplikacja okienkowa WPF z bazą danych SQL Server LocalDB (Entity Framework 6, Code First).
+Wypożyczalnia filmów: aplikacja okienkowa WPF z relacyjną bazą danych SQLite (Entity Framework 6, Code First).
 
 ## Wymagania
 
 - Windows
 - Visual Studio 2022 w wersji 17.14 lub nowszej (starsze wersje mogą nie otworzyć pliku `.slnx`) z pakietem roboczym **Programowanie aplikacji klasycznych dla platformy .NET**
 - .NET Framework 4.7.2 (Developer Pack)
-- SQL Server Express LocalDB (do doinstalowania w Visual Studio Installer, zakładka *Poszczególne składniki*)
 
-Czy LocalDB jest zainstalowane, sprawdzisz w PowerShellu:
-
-```powershell
-sqllocaldb info
-```
-
-Na liście powinna być instancja `MSSQLLocalDB`. Jeśli jej nie ma, utwórz ją:
-
-```powershell
-sqllocaldb create MSSQLLocalDB -s
-```
+Serwera bazy danych nie trzeba instalować. SQLite jest częścią aplikacji.
 
 ## Uruchomienie
 
@@ -31,49 +20,19 @@ sqllocaldb create MSSQLLocalDB -s
 
 2. Otwórz w Visual Studio plik `WypożyczalniaFilmówWPF/WypożyczalniaFilmówWPF.slnx`.
 3. Skompiluj projekt (`Ctrl+Shift+B`). Visual Studio pobierze przy tym pakiety NuGet.
-4. Utwórz bazę danych. Otwórz *Narzędzia → Menedżer pakietów NuGet → Konsola menedżera pakietów* i wpisz:
+4. Uruchom aplikację (`F5`).
 
-   ```powershell
-   Update-Database
-   ```
+## Baza danych
 
-5. Uruchom aplikację (`F5`).
+Baza tworzy się sama przy pierwszym uruchomieniu, w pliku `Wypozyczalnia.db` obok pliku `.exe` (np. `bin/Debug`). Nazwę i położenie pliku ustawia `WypozyczalniaDb` w `App.config`.
 
-Baza `Wypozyczalnia` powstaje lokalnie, więc każdy ma na swoim komputerze własne dane. Adres bazy jest w pliku `App.config` (`WypozyczalniaDb`).
+Tabele:
+
+- `Films`: filmy
+- `Klients`: klienci
+
+Kolumna `Films.KlientId` to klucz obcy do `Klients.Id`. Klient może mieć wiele wypożyczonych filmów, a film najwyżej jednego klienta. Pusta wartość oznacza, że film jest dostępny.
 
 ## Zmiany w bazie
 
-Po zmianie klas modelu (np. `Film`) utwórz migrację i zaktualizuj bazę:
-
-```powershell
-Add-Migration NazwaZmiany
-Update-Database
-```
-
-Pliki z folderu `Migrations` dodaj do commita. Po pobraniu cudzych zmian z nową migracją wystarczy samo `Update-Database`.
-
-## Rozwiązywanie problemów
-
-### `Update-Database` nie jest rozpoznawane
-
-Skompiluj projekt, żeby pobrać pakiety NuGet, i uruchom Visual Studio ponownie.
-
-### `SQL Server process failed to start` (error: 50)
-
-LocalDB nie może wystartować. Na Windows 11 częstą przyczyną jest dysk NVMe zgłaszający sektor większy niż 4 KB. Sprawdź to w PowerShellu uruchomionym **jako administrator**:
-
-```powershell
-fsutil fsinfo sectorinfo C:
-```
-
-Jeśli któraś z wartości `PhysicalBytesPerSector...` jest większa niż 4096, dodaj wpis w rejestrze i **uruchom komputer ponownie**:
-
-```powershell
-New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\stornvme\Parameters\Device" -Name "ForcedPhysicalSectorSizeInBytes" -PropertyType MultiString -Force -Value "* 4095"
-```
-
-Potem uruchom LocalDB i ponów `Update-Database`:
-
-```powershell
-sqllocaldb start MSSQLLocalDB
-```
+Projekt nie używa migracji. Po zmianie klas modelu (np. `Film`) zamknij aplikację, usuń plik `Wypozyczalnia.db` i uruchom ją ponownie, a baza utworzy się od nowa. **Zapisane w niej dane zostaną usunięte.**
